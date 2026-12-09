@@ -5,7 +5,9 @@ A training AI agent that helps passengers of **Darb** (درب), a **fictional** 
 > **Training prototype.** Darb is a fictional authority. All trips, policies, and complaints are **synthetic data**. The project runs on a scripted simulator, so **no API key is required**.
 
 **Program:** Building AI Agent Systems (بناء أنظمة وكلاء الذكاء الاصطناعي) — SDAIA Academy, based on the AE-203 labs
+
 **Author (individual work):** Fai Nasser Almuteb
+
 **Final version:** [v1.0](https://github.com/faii2ifi/Fai-almuteb-Building-AI-Agent-Systems-SDAIA/releases/tag/v1.0)
 
 ---
@@ -127,12 +129,12 @@ python -m pytest -q verify_service.py
 
 **Evaluation set:** at least 40 reference cases (15 data extraction, 10 tool calls, 15 policy answers). See `/eval`.
 
-**Results summary** *(fill in from your own runs)*
+**Results summary** 
 | Measure | Result |
 |---|---|
-| Evaluation cases passed | X / Y |
-| Abstention threshold used | Z |
-| Maximum agent steps | N |
+| Evaluation cases passed |  |
+| Abstention threshold used |  |
+| Maximum agent steps |  |
 | Tool success / failure cases | ... |
 | Citation correctness | ... |
 | Estimated cost per 1,000 requests | ... (educational estimate; assumptions in `/docs`) |
@@ -171,10 +173,10 @@ This project is built on the SDAIA Academy **AE-203** course labs:
 
 **Used from the labs:** the 16 Colab labs and the supplied simulator, tool, and service components.
 
-**My contribution** *(edit to match your work)*
+**My contribution** 
 - Wasil's identity and instruction versions (Day 1)
-- Step limit chosen: N, with the effect on ticket creation (Day 2)
-- Abstention threshold chosen: Z (Day 3)
+   with the effect on ticket creation (Day 2)
+   (Day 3)
 - Evaluation, safety checks, and final service export (Day 4)
 
 ---
