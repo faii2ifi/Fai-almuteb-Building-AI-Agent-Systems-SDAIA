@@ -4,9 +4,12 @@ A training AI agent that helps passengers of **Darb** (درب), a **fictional** 
 
 > **Training prototype.** Darb is a fictional authority. All trips, policies, and complaints are **synthetic data**. The project runs on a scripted simulator, so **no API key is required**.
 
+
 **Program:** Building AI Agent Systems (بناء أنظمة وكلاء الذكاء الاصطناعي) — SDAIA Academy, based on the AE-203 labs
 
+
 **Author (individual work):** Fai Nasser Almuteb
+
 
 **Final version:** [v1.0](https://github.com/faii2ifi/Fai-almuteb-Building-AI-Agent-Systems-SDAIA/releases/tag/v1.0)
 
@@ -127,17 +130,9 @@ Expected behavior: when the policy documents do not give enough evidence, Wasil 
 python -m pytest -q verify_service.py
 ```
 
-**Evaluation set:** at least 40 reference cases (15 data extraction, 10 tool calls, 15 policy answers). See `/eval`.
+**Results summary**
 
-**Results summary** 
-| Measure | Result |
-|---|---|
-| Evaluation cases passed |  |
-| Abstention threshold used |  |
-| Maximum agent steps |  |
-| Tool success / failure cases | ... |
-| Citation correctness | ... |
-| Estimated cost per 1,000 requests | ... (educational estimate; assumptions in `/docs`) |
+Evaluation cases, run results, and the effect of the team settings are recorded in the evaluation files and technical documentation of this repository.
 
 **Limits**
 - Runs on a scripted simulator with synthetic data; results reflect behavior on training samples only
@@ -175,11 +170,9 @@ This project is built on the SDAIA Academy **AE-203** course labs:
 
 **My contribution** 
 - Wasil's identity and instruction versions (Day 1)
-   with the effect on ticket creation (Day 2)
-   (Day 3)
+- Tool use and agent step limit, with the effect on ticket creation (Day 2)
+- Retrieval and abstention behavior (Day 3)
 - Evaluation, safety checks, and final service export (Day 4)
-
----
 
 ## Security Note
 
