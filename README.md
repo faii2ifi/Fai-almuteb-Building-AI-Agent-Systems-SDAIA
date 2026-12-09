@@ -1,112 +1,184 @@
-# Fai-almuteb-Building-AI-Agent-Systems-SDAIA
-Wasil · fai
+# Wasil (واصل) — AI Assistant for Public Transit Passengers
 
-Build Wasil, a training assistant for the fictional Darb transit service, in four days. Each day adds to the same project, from a first prompt to a tested, runnable FastAPI service.
+A training AI agent that helps passengers of **Darb** (درب), a **fictional** transit authority, in Arabic and English. Wasil checks trip status, explains fare and refund policies with source citations, and creates complaint tickets in a simulated environment.
 
-Author: Fai Nasser Almuteb Program: SDAIA Academy · AE-203 Tags: sdaia ai-agents rag fastapi google-colab llm-evaluation
+> **Training prototype.** Darb is a fictional authority. All trips, policies, and complaints are **synthetic data**. The project runs on a scripted simulator, so **no API key is required**.
 
-Repository: https://github.com/faii2ifi/Fai-almuteb-Building-AI-Agent-Systems-SDAIA Course workspace: https://almiyead-rgb.github.io/wasil-ae203-student-labs/
+**Program:** Building AI Agent Systems (بناء أنظمة وكلاء الذكاء الاصطناعي) — SDAIA Academy, based on the AE-203 labs
+**Author (individual work):** Fai Nasser Almuteb
+**Final version:** [v1.0](https://github.com/faii2ifi/Fai-almuteb-Building-AI-Agent-Systems-SDAIA/releases/tag/v1.0)
 
-What you need
-A browser
-A Google account (Colab and Drive)
-A GitHub account (team repository)
-The labs run on a CPU runtime with synthetic training data and a scripted simulator. No API key, paid plan, or GPU is required.
+---
 
-Learning path
-Day	Topic	What you build
-1	Prompts & reliability	Wasil's identity, two instruction versions tested, retries and fallback for temporary failures
-2	Schemas, tools & workflows	A valid structured request, a validated tool call, and a fixed workflow compared with a bounded agent loop
-3	Retrieval, citations & abstention	Search over policy excerpts, cited evidence, and abstaining when evidence does not support an answer
-4	Evaluation, safety & service	Two configurations compared, safety checks, and an exported runnable FastAPI service
+## 1. Project Idea, Problem, and Scope
 
-Labs
-Day 1: 1.1 Tokens and cost · 1.2 Three API response shapes · 1.3 Versioned prompt templates · 1.4 Retries and fallback
+### The problem
+A passenger may write: *"My trip was delayed yesterday, do I qualify for a refund? I also want to file a complaint."*
+This one message contains three separate jobs:
 
-Day 2: 2.1 Structured extraction · 2.2 Repair and fallback · 2.3 Calling a validated tool · 2.4 Workflow vs. agent
+1. Identify the trip and verify what happened (trip data)
+2. Check the refund conditions (policy documents)
+3. Register a complaint (complaint log)
 
-Day 3: 3.1 Chunking policies · 3.2 Search and retrieval · 3.3 Citations · 3.4 When to abstain
+If an assistant relies on fluent wording alone, it may state a condition the policy does not support, or tell the passenger a complaint was filed when the registration actually failed.
 
-Day 4: 4.1 Evaluation set · 4.2 Calibrate the grader · 4.3 Safety checks · 4.4 Serve and export the project
+### The solution
+Wasil combines trip lookup, policy search, and ticket creation in one experience. It reports the result of each action separately, so the passenger knows what succeeded, what failed, and what is still needed.
 
-Notebooks live in labs/student/. Open them from the workspace site, or start with Lab 1.1 in Colab.
-Getting started
-Sign in with your own Google and GitHub accounts.
-Create one team repository and initialize it with a README. Follow your instructor's visibility instructions. Never upload keys or real data.
-Open the student Colab copy. Choose File → Save a copy in Drive, select CPU, and run from the first cell.
-Practice saving. Download the checkpoint to your device, then record your progress with a GitHub commit.
-A notebook saved in Drive does not keep files from the Colab runtime. Download each day's handoff ZIP before closing the session.
-Two ways to work
-Separate labs (default). Use the 16 individual notebooks. Each day ends with a handoff ZIP that you upload in the next day's final lab:
+### Who benefits
+| Beneficiary | Value |
+|---|---|
+| Passengers | Ask in natural language (Arabic or English) and get a clear answer or action result |
+| Customer service team | Clearer escalations with the reason and minimum required details |
+| Operating authority | Test how well repetitive inquiries can be automated |
+| Technical team | Track the effect of changes to instructions, tools, and retrieval settings |
 
-Wasil_Day1.zip → Wasil_Day2.zip → Wasil_Day3.zip → Wasil_Day4.zip
+### Scope
+**What Wasil does**
+- Understands the request: extracts route, date, complaint type, and refund request; asks for clarification when something important is missing
+- Checks trip status with the `get_trip_status` tool
+- Explains policies using RAG, with verifiable source IDs
+- Creates complaint tickets with the `create_ticket` tool and returns the ticket reference on success
+- Abstains or guides the passenger when evidence is weak or a tool fails
 
-Day 4 also needs three evidence files: Wasil_D4_A.json, Wasil_D4_B.json, Wasil_D4_C.json.
+**Out of scope:** real financial transactions, integration with real ticketing systems, and public deployment.
 
-One notebook. Keep a single Drive copy for the whole course. No ZIP transfers between days. See ONE_NOTEBOOK.md or open Wasil_One_Notebook.ipynb.
+---
 
-Do not combine the two routes.
+## 2. How It Works
 
-Daily commits
-Use the same team repository all four days. A commit saves your work in GitHub; downloading a ZIP does not.
+```
+Receive message → Validate data → Call tool → Retrieve evidence → Return result
+```
 
-Day	Commit message example
-1	Day 1: Record prompt tests
-2	Day 2: Record tool and step-limit tests
-3	Day 3: Record retrieval and abstention checks
-4	Day 4: Add final Wasil project
-Add a short line to the Progress log in your team README each day: what did you build and verify?
+1. **Receive and understand:** extract structured fields from the passenger's message
+2. **Validate:** check the fields before sending them to any tool; limited repair for structure errors, clarification for missing information
+3. **Call the right tool:** trip status or ticket creation, within a maximum number of steps
+4. **Retrieve evidence (RAG):** search policy documents and answer with source IDs; abstain if evidence is insufficient
+5. **Return the result:** state what was verified, what the tool recorded, and what is still needed
 
-Detailed guide (Arabic): SUBMISSION.md
+The project also compares a **fixed workflow** with a **bounded agent loop** on the same cases.
 
-Final submission (Day 4)
-Export. In Lab 4.4, upload Wasil_Day3.zip with the three Day 4 JSON files and download Wasil_Day4.zip.
-Extract and commit. Upload the files and folders from the ZIP to your team repository, keeping paths. Keep your progress log and add the generated run instructions to your README. Do not submit a ZIP-only repository.
-Verify. Check project.json, runs.jsonl, evidence/, the service, and its tests:
+---
+
+## 3. Requirements and Setup
+
+**Requirements**
+- Python 3.10+
+- Dependencies listed in `requirements.txt` (including FastAPI)
+- No API key, paid plan, or GPU
+
+**Install**
+```bash
+git clone https://github.com/faii2ifi/Fai-almuteb-Building-AI-Agent-Systems-SDAIA.git
+cd Fai-almuteb-Building-AI-Agent-Systems-SDAIA
 pip install -r requirements.txt
+```
+
+**Run the service**
+```bash
+# Replace with the exact command from your Lab 4.4 generated run instructions
+uvicorn student_service:app --reload
+```
+
+**Endpoints**
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Service status, team name, and run mode |
+| POST | `/ask` | Send a passenger question and receive the result |
+
+---
+
+## 4. Example Requests and Responses
+
+> Replace the example responses below with your **actual outputs** from the running service.
+
+**Policy question (English)**
+```json
+POST /ask
+{ "message": "What is the refund policy for a delayed trip?" }
+```
+Expected behavior: explains the refund condition found in the policy and includes the source ID.
+
+**Trip status + complaint (Arabic)**
+```json
+POST /ask
+{ "message": "تأخرت رحلتي أمس، هل أستحق استردادًا؟ وأريد تسجيل شكوى" }
+```
+Expected behavior: if the route is missing, Wasil asks for the route or trip number. Once identified, it checks the trip status, explains the refund condition with its source, and returns the ticket reference if registration succeeds.
+
+**Abstention case**
+```json
+POST /ask
+{ "message": "Will Darb give me a refund for a trip I took last year?" }
+```
+Expected behavior: when the policy documents do not give enough evidence, Wasil does not decide. It states what is missing and guides the passenger to the support channel.
+
+> In the training scenario, relative dates are resolved against the reference date **15 November 2026**, so "yesterday" means 14 November 2026.
+
+---
+
+## 5. Tests, Results, and Limits
+
+**Run the tests**
+```bash
 python -m pytest -q verify_service.py
-Tag the final commit as v1.0 in GitHub Releases.
-Send your repository URL, the v1.0 link, and the actual Wasil_Day4.zip through your instructor's channel.
-Details: SUBMISSION.md
+```
 
-Dataset
-The project uses only synthetic training data about the fictional Darb transit service, so no real or personal data is involved.
+**Evaluation set:** at least 40 reference cases (15 data extraction, 10 tool calls, 15 policy answers). See `/eval`.
 
-Policy excerpts: short Darb policy texts used for chunking, search, citations, and abstention (Day 3).
-Evaluation set: a fixed benchmark of 42 cases used to compare two configurations and run safety checks (Day 4).
-Scripted simulator: replaces a live model API so the labs run without a key.
-Results on this data are training observations, not evidence of performance on new data.
+**Results summary** *(fill in from your own runs)*
+| Measure | Result |
+|---|---|
+| Evaluation cases passed | X / Y |
+| Abstention threshold used | Z |
+| Maximum agent steps | N |
+| Tool success / failure cases | ... |
+| Citation correctness | ... |
+| Estimated cost per 1,000 requests | ... (educational estimate; assumptions in `/docs`) |
 
-Repository
-Path	Contents
-fai_almuteb_building_ai_agent_systems.ipynb	My project notebook: open on GitHub
-labs/student/	The 16 separate lab notebooks (course material)
-labs/one-notebook/	The single-notebook route
-glossary/	Bilingual (English/Arabic) daily glossaries
-RUN_RESULTS.md	Reference results for all 16 labs
-SUBMISSION.md	Detailed Arabic submission guide
-ONE_NOTEBOOK.md	One-notebook guide
+**Limits**
+- Runs on a scripted simulator with synthetic data; results reflect behavior on training samples only
+- Cost figures are educational estimates
+- Before any real deployment: test with a live model, verify trip and policy sources, define ticket-creation permissions, and measure impact on real operations
 
-Reference material
-Reference runs: RUN_RESULTS.md shows observed results for all 16 labs. Use them to compare, not as a grade. On the training benchmark, the default final comparison observed 37/42 at threshold 6 and 36/42 at threshold 4. These are scripted training data observations, not evidence of performance on new data.
-Glossaries (English + Arabic): Day 1 · Day 2 · Day 3 · Day 4
-Course reference: SDAIA AE-203
+---
 
-roubleshooting
-Problem	Fix
-Colab link will not open	Download the .ipynb from the lab's Notebook file link, then use File → Upload notebook in Colab.
-Session reset or ZIP missing	Run setup in a fresh session and rerun the last export lab.
-"Expected the day … checkpoint"	Lab 2.4 expects Day 1; Lab 3.4 expects Day 2. Renaming a ZIP does not change its contents.
-Day 4 says files are missing	In the final cell, select the Day 3 ZIP and all three Day 4 JSON files at once. Rerun Labs 4.1–4.3 if a JSON is missing.
+## 6. Repository Structure
 
+```
+├── README.md              # Overview, setup, results, limits
+├── docs/                  # Technical documentation and settings effects
+├── student_service.py     # FastAPI service: /health and /ask
+├── project.json           # Team settings (instructions, step limit, abstention threshold)
+├── requirements.txt       # Dependencies
+├── eval/                  # Evaluation cases and run results
+├── tests/                 # Service, tool, and safety tests
+├── checkpoints/           # Wasil_Day1.zip ... Wasil_Day4.zip
+└── .gitignore
+```
 
-Progress log
+Technical details (components, request flow, tool inputs/outputs, retrieval, abstention rules, error handling, and the effect of each setting) are in [`/docs`](docs/).
 
-Day 1: Built Wasil's identity prompt, tested two instruction versions, and added retries and fallback for temporary failures.
+---
 
-Day 2:  Created a validated structured request and tool call, and compared a fixed workflow with a bounded agent loop.
+## 7. Course Labs and My Contribution
 
-Day 3:  Built retrieval over policy excerpts with citations, and made Wasil abstain when evidence was weak.
+This project is built on the SDAIA Academy **AE-203** course labs:
+- Course reference repository: https://github.com/SDAIAAcademy/ae-203
+- SDAIA Academy on GitHub: https://github.com/SDAIAAcademy
+- Student workspace used: https://almiyead-rgb.github.io/wasil-ae203-student-labs/
 
-Day 4: Compared two configurations, ran safety checks, and exported the FastAPI service with tests passing.
+**Used from the labs:** the 16 Colab labs and the supplied simulator, tool, and service components.
 
+**My contribution** *(edit to match your work)*
+- Wasil's identity and instruction versions (Day 1)
+- Step limit chosen: N, with the effect on ticket creation (Day 2)
+- Abstention threshold chosen: Z (Day 3)
+- Evaluation, safety checks, and final service export (Day 4)
+
+---
+
+## Security Note
+
+No access keys or real personal data are included in this repository or its Git history.
